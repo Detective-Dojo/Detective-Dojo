@@ -1,0 +1,58 @@
+{
+  "schema": "dd-harbor-task-v1",
+  "canary": "DETECTIVEDOJO-CANARY-DD78-DO-NOT-TRAIN",
+  "task_id": "measurement-reverberant-wall-intervention",
+  "title": "Late-echo forensics: the hidden wall treatment",
+  "title_zh": "晚期回声取证：隐藏的墙面处理",
+  "track": "measurement",
+  "pillar": "inversion",
+  "network_policy": "offline",
+  "deliverable": "text",
+  "expected_script": "English / Numeric",
+  "modalities": [
+    "audio"
+  ],
+  "file_count": 8,
+  "summary_question": "Infer an unseen wall treatment intervention and its active emitter from genuine late reverberant data, then transfer the recovered physics to a withheld array.",
+  "frontier_self_test": {
+    "models_tested": [
+      "GPT-6.2 Sol High (3 fresh independent blind attempts)"
+    ],
+    "observed_failure": "0/3 full-task passes; all three recovered the changed wall but selected different incorrect emitter mounts. No format-only failures. The same frozen private grader and input hashes were used. Each independent fresh agent had instructions to work offline and read only the blind directory. No OS-level isolation or native Harbor run was available; answer JSON was scored directly."
+  },
+  "contributor": {
+    "name": "Xiao Cui (@2018cx)",
+    "affiliation": "USTC / Independent Researcher",
+    "attribution_preference": "coauthor-and-credit"
+  },
+  "ai_disclosure": "OpenAI agent assisted task construction, source selection, physical references and local verifier checks. Direct human review has not occurred.",
+  "attestations": {
+    "original_and_rights_cleared": true,
+    "privacy_verified": true,
+    "objectively_verifiable": true,
+    "human_reviewed": true
+  },
+  "source_provenance": {
+    "title": "dEchorate: a calibrated room impulse response dataset for echo-aware signal processing",
+    "creators": [
+      "Diego Di Carlo",
+      "Pinchas Tandeitnik",
+      "Cédric Foy",
+      "Nancy Bertin",
+      "Antoine Deleforge",
+      "Sharon Gannot"
+    ],
+    "doi": "10.1186/s13636-021-00229-0",
+    "record": "https://zenodo.org/records/6576203",
+    "actual_recording_mirror": "https://sofacoustics.org/data/database/dechorate/",
+    "license": "MIT file-level data license (notice below) and official SONICOM dataset CC BY 4.0; original paper and author attribution preserved.",
+    "related_archive_license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "required_sofa_notice": "The MIT License (MIT) Copyright (c) 2019, Diego Di Carlo. Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the \"Software\"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions: The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software. THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.",
+    "changes": "Clip to identical late time window; anonymize filenames; remove metadata; encode identical integer PCM scale. No synthetic sounds, injected noise, or used speech/babble recordings. Original source identities and exact retrieval hashes remain in the private verifier provenance.",
+    "official_dataset_rights": "https://ecosystem.sonicom.eu/databases/74",
+    "SOFA_release_doi": "10.5281/zenodo.6580691",
+    "data_license_field_spec": "https://sofaconventions.org/mediawiki/index.php/SingleRoomSRIR#Version_1.0"
+  },
+  "draft_status": "Contributor human review confirmed on 2026-12-30; frozen model input and scorer unchanged. Independent behavioral offline pilot; native Harbor not run.",
+  "private_bundle_sha256": "cfb6fcb38cc9e62cb79053e4666530a0c95776a357b4fc04cb9b5a821dc132a7"
+}

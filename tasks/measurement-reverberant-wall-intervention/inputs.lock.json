@@ -1,0 +1,65 @@
+{
+  "schema": "dd-inputs-lock-v1",
+  "task_id": "measurement-reverberant-wall-intervention",
+  "hf_repo": "Detective-Dojo/community-media",
+  "hf_revision": "8d1b206a16e9e5142d989a72de6bb1fae22c953c",
+  "status": "hf-pr-staged",
+  "files": [
+    {
+      "filename": "after_A.wav",
+      "bytes": 23102,
+      "sha256": "0a4a1539196c57b7fdf9cdc7eb86440b4ca56ddf1431bb4497d0e982826f4c7e",
+      "hf_path": "community/measurement-reverberant-wall-intervention/after_A.wav",
+      "hf_pr_url": "https://huggingface.co/datasets/Detective-Dojo/community-media/discussions/1"
+    },
+    {
+      "filename": "after_B.wav",
+      "bytes": 23102,
+      "sha256": "865628cbae57a81d356daa5124cc55e63cb3cd80a9ae22e8a8e8c517d0dc2062",
+      "hf_path": "community/measurement-reverberant-wall-intervention/after_B.wav",
+      "hf_pr_url": "https://huggingface.co/datasets/Detective-Dojo/community-media/discussions/1"
+    },
+    {
+      "filename": "after_C.wav",
+      "bytes": 23102,
+      "sha256": "c5b8da507f36a453c04aa76cbc5db0f530cfceb627c65f981b0f221c98c145ed",
+      "hf_path": "community/measurement-reverberant-wall-intervention/after_C.wav",
+      "hf_pr_url": "https://huggingface.co/datasets/Detective-Dojo/community-media/discussions/1"
+    },
+    {
+      "filename": "after_D.wav",
+      "bytes": 23102,
+      "sha256": "98368ae8da7628752685edb2e5bf459fd05943870b4d1d97c010981bf5083a94",
+      "hf_path": "community/measurement-reverberant-wall-intervention/after_D.wav",
+      "hf_pr_url": "https://huggingface.co/datasets/Detective-Dojo/community-media/discussions/1"
+    },
+    {
+      "filename": "before_A.wav",
+      "bytes": 23102,
+      "sha256": "8247879d660bd93db30fae7b2e5e4c0c7ab8f0d119671a72c324be309fa48b1e",
+      "hf_path": "community/measurement-reverberant-wall-intervention/before_A.wav",
+      "hf_pr_url": "https://huggingface.co/datasets/Detective-Dojo/community-media/discussions/1"
+    },
+    {
+      "filename": "before_B.wav",
+      "bytes": 23102,
+      "sha256": "54547eab1e4a565f59997d29d6db9da44fb35184d5ac33615c242b6319727cca",
+      "hf_path": "community/measurement-reverberant-wall-intervention/before_B.wav",
+      "hf_pr_url": "https://huggingface.co/datasets/Detective-Dojo/community-media/discussions/1"
+    },
+    {
+      "filename": "before_C.wav",
+      "bytes": 23102,
+      "sha256": "0f08bd6a57f8e6b662f9dbab3fe3898c888648473f7f5b4e140e188ed7631b5a",
+      "hf_path": "community/measurement-reverberant-wall-intervention/before_C.wav",
+      "hf_pr_url": "https://huggingface.co/datasets/Detective-Dojo/community-media/discussions/1"
+    },
+    {
+      "filename": "before_D.wav",
+      "bytes": 23102,
+      "sha256": "fd79e19a898c6e99168ea237af7aa941b0911f2236251f3cb4aa6d43555b0331",
+      "hf_path": "community/measurement-reverberant-wall-intervention/before_D.wav",
+      "hf_pr_url": "https://huggingface.co/datasets/Detective-Dojo/community-media/discussions/1"
+    }
+  ]
+}
