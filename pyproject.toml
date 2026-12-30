@@ -16,3 +16,6 @@ Repository = "https://github.com/Detective-Dojo/Detective-Dojo"
 
 [project.scripts]
 dojo = "dojo:main"
+
+[tool.uv.build-backend]
+module-name = "dojo"
