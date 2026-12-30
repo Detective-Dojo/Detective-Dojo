@@ -66,11 +66,11 @@ Browse all 78 anonymized cases (`#01`–`#78`) with full-duration video/audio pr
 | **Measurement** | 11 | Audio · Video · Image | Quantitative physical, acoustic, and timing estimation |
 | **Identification** | 9 | Video · Audio · Image | Cross-modal recognition without direct labels or sound |
 
-## Storage & Integrity
+## Storage, Provenance & Integrity
 
-- **Zero binary blobs in Git:** Community PRs under [`tasks/`](tasks/) commit pure text only (`task.toml`, `instruction.md`, `verifier.md`, `meta.json`, `inputs.lock.json`). Raw clue media uploads unpacked to the public Hugging Face repo [**`Detective-Dojo/community-media`**](https://huggingface.co/datasets/Detective-Dojo/community-media) via Community PR (no manual permission wait) and locks via SHA-256.
-- **Privacy by default:** `dojo scrub` losslessly strips JPEG EXIF/GPS/XMP, PNG text chunks, and video/audio container tags; `dojo vault` seals embargoed ground truth locally (`private_bundle_sha256` only — share the sealed `.zip` privately with maintainers during PR review).
-- **Canary & fixed denominator:** Every task carries `DETECTIVEDOJO-CANARY-DD78-DO-NOT-TRAIN`. Official `DD78` remains frozen at 78 cases; merged community tasks enter upcoming releases (`v1.1+`) with Git credit and co-authorship consideration.
+- **Zero binary blobs in Git:** Community PRs under [`tasks/`](tasks/) commit pure text only (`task.toml`, `instruction.md`, `verifier.md`, `meta.json`, `inputs.lock.json`). Raw clue media uploads unpacked to [**`Detective-Dojo/community-media`**](https://huggingface.co/datasets/Detective-Dojo/community-media) via Community PR and locks via SHA-256.
+- **Real physical evidence & private proof vault:** We welcome human-captured physical mysteries (`original_capture`, strongly preferred) and verified open-licensed scientific/archival measurements (`real_archive`, strict proof & single-source cap)—no synthetic/AI-generated media or brittle `p^N` stacking. `dojo scrub` strips EXIF/GPS tags; `dojo vault --proof-files` seals ground truth and authenticity proof locally (`private_bundle_sha256` only; handed off privately after initial review).
+- **Candidate pool & fixed denominator:** Every task carries `DETECTIVEDOJO-CANARY-DD78-DO-NOT-TRAIN` (max 3 concurrent open PRs/author; agent-drafted PRs open as Draft first). Official `DD78` stays frozen at 78 cases; reviewed community PRs enter the open `candidate` pool, and final inclusion in official releases (`v1.1+`) earns benchmark credit and co-authorship consideration.
 
 See [`TASK_DESIGN.md`](TASK_DESIGN.md) and [`CONTRIBUTING.md`](CONTRIBUTING.md) for the full specification.
 

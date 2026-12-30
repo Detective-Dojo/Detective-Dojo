@@ -28,8 +28,12 @@ Hydrating locally (`dojo pull <task-id>`) materializes verified raw files into t
 
 Pillars (`pillar`): `inversion` (Hidden-State Inversion) · `forensics` (Cross-Modal Forensics) · `spatial` (Spatial & Physical Reconstruction).
 
-## 3. Workspace, Isolation & Canary Rules
-- **Inputs:** `/app/inputs/` (read-only; always run `dojo scrub` to remove EXIF/GPS/container tags).
-- **Deliverables:** `/logs/artifacts/answer.txt` (text/evidence) or `/logs/artifacts/reconstruction.png` / `.jpg` (`one-image`).
+## 3. Evidence Provenance, Verification & Anti-Slop Guardrails
+
+- **Real physical evidence only (`source_type`):**
+  - `original_capture` *(strongly preferred)*: personally filmed, recorded, photographed, or measured physical clues. Include unstripped raw capture or behind-the-scenes measurement photo in your private `dojo vault --proof-files`.
+  - `real_archive` *(accepted with strict proof)*: open-licensed real experimental/scientific/archival data, thoroughly de-identified against lookup/memorization, with exact upstream DOI/record IDs and reproducible extraction/reference verification scripts in `dojo vault --proof-files` (single-source count capped).
+  - **Rejected:** synthetic/simulated/AI-generated media, low-effort VQA repackaging, or brittle `p^N` stacking of many independent trivial sub-questions.
+- **Workspace & deliverables:** read-only inputs at `/app/inputs/` (scrubbed via `dojo scrub`); deliverables at `/logs/artifacts/answer.txt` or `/logs/artifacts/reconstruction.png` / `.jpg`.
 - **Two-stage judge:** Stage 1 audits actions and web-search boundaries; Stage 2 runs in `verifier.environment_mode = "separate"` with `network_mode = "no-network"` and private references outside solver containers.
-- **Canary:** `DETECTIVEDOJO-CANARY-DD78-DO-NOT-TRAIN` must appear in `task.toml`, `verifier.md`, and `meta.json`.
+- **Canary & candidate pool:** `DETECTIVEDOJO-CANARY-DD78-DO-NOT-TRAIN` must appear in `task.toml`, `verifier.md`, and `meta.json`. Approved community PRs enter the open `candidate` pool (not early-merged to `main`); official release inclusion and co-authorship follow full Harbor blind verification.

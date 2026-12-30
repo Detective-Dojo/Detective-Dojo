@@ -70,11 +70,11 @@ dojo submit ./tasks/<task-id>
 | **物理测量** (`measurement`) | 11 | 音频 · 视频 · 图像 | 带严格容差的物理、声学与精密计时定量测量 |
 | **目标识别** (`identification`) | 9 | 视频 · 音频 · 图像 | 无直接标签或静音条件下的跨模态目标识别 |
 
-## 存储契约与评测诚信
+## 存储契约、来源标准与评测诚信
 
-- **GitHub 零二进制大文件**：[`tasks/`](tasks/) 下的社区 PR 只提交纯文本（`task.toml`、`instruction.md`、`verifier.md`、`meta.json`、`inputs.lock.json`）。所有原始线索自动按单题拆包提交至公开 Hugging Face 仓库 [**`Detective-Dojo/community-media`**](https://huggingface.co/datasets/Detective-Dojo/community-media)（支持公开 Community PR，无需人工等待授权）并以 SHA-256 锁定。
-- **默认隐私脱敏**：`dojo scrub` 内置纯 Python 无损剥离 JPEG EXIF/GPS/XMP 与 PNG 文本块，并支持 lossless `ffmpeg` 清理音视频容器标签；`dojo vault` 可将私有真值本地密封（仅写入 `private_bundle_sha256`，评审时私下发送密封包给维护者即可）。
-- **金丝雀与固定分母**：每题均内置防污染标记 `DETECTIVEDOJO-CANARY-DD78-DO-NOT-TRAIN`。官方 `DD78` 保持 78 题固定分母；社区合入新题进入后续版本（`v1.1+`），保留完整 Git 贡献署名并纳入论文共创考量。
+- **GitHub 零二进制大文件**：[`tasks/`](tasks/) 下的社区 PR 只提交纯文本（`task.toml`、`instruction.md`、`verifier.md`、`meta.json`、`inputs.lock.json`）。所有原始线索自动按单题拆包提交至公开 Hugging Face 仓库 [**`Detective-Dojo/community-media`**](https://huggingface.co/datasets/Detective-Dojo/community-media) 并以 SHA-256 锁定。
+- **真实物理证据 + 本地私有验真包**：优先接收本人亲手实拍/实测的原创物理案件（`original_capture`），也接受有清晰开源许可、可回源核验且能考倒前沿模型的真实科研/馆藏实测档案（`real_archive`，单源限量），拒收 AI 生成/仿真合成素材与脆性 `p^N` 子题堆叠。`dojo scrub` 剥离 EXIF/GPS；`dojo vault --proof-files` 将答案与真实性自证本地密封（只提交 `private_bundle_sha256`，初审通过后私下交接）。
+- **候选池与固定分母**：每题均内置防污染标记 `DETECTIVEDOJO-CANARY-DD78-DO-NOT-TRAIN`（单人并发最多 3 个 Open PR，Agent 起草默认先开 Draft）。官方 `DD78` 保持 78 题固定分母；初审通过的社区 PR 进入 Open `candidate` 候选池，经隔离 Harbor 盲测与正式发版（`v1.1+`）终审收录后计入署名与论文共创。
 
 详细规范请参阅 [`TASK_DESIGN.md`](TASK_DESIGN.md) 与 [`CONTRIBUTING.md`](CONTRIBUTING.md)。
 

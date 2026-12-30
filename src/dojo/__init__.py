@@ -52,6 +52,7 @@ VALID_DELIVERABLES = (
     "one-image-and-text",
     "evidence-alternatives",
 )
+VALID_SOURCE_TYPES = ("original_capture", "real_archive")
 
 EXT_MODALITY = {
     ".mp4": "video", ".mov": "video", ".mkv": "video", ".webm": "video", ".avi": "video", ".m4v": "video",
@@ -510,6 +511,9 @@ def validate_task_dir(folder: pathlib.Path, strict_privacy: bool = False, requir
         errors.append("meta.json track/pillar/network_policy must match task.toml")
     if meta.get("deliverable") not in VALID_DELIVERABLES:
         errors.append("meta.json deliverable invalid")
+    src_type = meta.get("source_type")
+    if src_type is not None and src_type not in VALID_SOURCE_TYPES:
+        errors.append(f"meta.json source_type must be one of {VALID_SOURCE_TYPES} (synthetic/AI-generated media is not accepted)")
     if not isinstance(meta.get("title"), str) or len(meta["title"].strip()) < 4:
         errors.append("meta.json title must be >= 4 chars")
     if not isinstance(meta.get("summary_question"), str) or len(meta["summary_question"].strip()) < 12:
@@ -763,6 +767,7 @@ def cmd_new(args: argparse.Namespace) -> int:
         **({"title_zh": args.title_zh} if args.title_zh else {}),
         "track": track,
         "pillar": pillar,
+        "source_type": args.source_type,
         "network_policy": policy,
         "deliverable": deliverable,
         "expected_script": args.expected_script,
@@ -865,15 +870,19 @@ def cmd_vault(args: argparse.Namespace) -> int:
         sys.exit(f"meta.json not found in {folder}")
     meta = json.loads(meta_path.read_text(encoding="utf-8"))
     gt_files = _collect_clue_files(args.gt_files)
+    proof_files = _collect_clue_files(args.proof_files)
     out_zip = pathlib.Path(args.out).expanduser() if args.out else folder.parent / f"dd-private-vault-{meta['task_id']}.zip"
     manifest = {
         "schema": "dd-private-vault-v1",
         "canary": CANARY,
         "created_at": dt.datetime.now(dt.timezone.utc).isoformat(),
         "task_id": meta["task_id"],
+        "source_type": args.source_type or meta.get("source_type") or "original_capture",
         "ground_truth": args.gt or "",
+        "provenance_note": args.proof_note or "",
         "contributor": {**meta.get("contributor", {}), **({"contact_email": args.email} if args.email else {})},
         "gt_media": [{"path": f"private_gt/{sanitize_filename(p.name)}", "bytes": p.stat().st_size, "sha256": sha256_file(p)} for p in gt_files],
+        "proof_media": [{"path": f"proof/{sanitize_filename(p.name)}", "bytes": p.stat().st_size, "sha256": sha256_file(p)} for p in proof_files],
     }
     with zipfile.ZipFile(out_zip, "w", compression=zipfile.ZIP_STORED) as zf:
         zf.writestr("vault_manifest.json", json.dumps(manifest, indent=2, ensure_ascii=False) + "\n")
@@ -882,11 +891,16 @@ def cmd_vault(args: argparse.Namespace) -> int:
                 zf.write(folder / fn, arcname=fn)
         for p in gt_files:
             zf.write(p, arcname=f"private_gt/{sanitize_filename(p.name)}")
+        for p in proof_files:
+            zf.write(p, arcname=f"proof/{sanitize_filename(p.name)}")
     digest = sha256_file(out_zip)
+    if args.source_type:
+        meta["source_type"] = args.source_type
     meta["private_bundle_sha256"] = digest
     meta_path.write_text(json.dumps(meta, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(f"[PASS] Sealed private vault: {out_zip} ({fmt_bytes(out_zip.stat().st_size)})")
+    print(f"[PASS] Sealed private vault: {out_zip} ({fmt_bytes(out_zip.stat().st_size)}, {len(gt_files)} GT file(s), {len(proof_files)} proof file(s))")
     print(f"       private_bundle_sha256={digest}")
+    print("       Keep this .zip local; maintainers will provide a private handoff channel once your PR passes initial review.")
     return 0
 
 
@@ -966,7 +980,8 @@ def cmd_submit(args: argparse.Namespace) -> int:
     if args.dry_run:
         for f in local_media:
             print(f"  [dry-run HF]  {f.name} ({fmt_bytes(f.stat().st_size)}, sha256={sha256_file(f)[:16]}…) -> hf://{args.hf_repo}/community/{task_id}/{f.name}")
-        print(f"  [dry-run Git] branch `task/{task_id}` -> PR `[Task] {task_id}: {meta['title']}` (0 binary blobs)")
+        draft_note = " [DRAFT]" if args.draft else ""
+        print(f"  [dry-run Git] branch `task/{task_id}` -> PR{draft_note} `[Task] {task_id}: {meta['title']}` (0 binary blobs)")
         return 0
 
     if local_media:
@@ -997,7 +1012,10 @@ def cmd_submit(args: argparse.Namespace) -> int:
             shutil.copyfile(folder / fn, dst_task / fn)
         subprocess.run([git, "-C", str(repo_dir), "add", f"tasks/{task_id}"], check=True)
         subprocess.run([git, "-C", str(repo_dir), "commit", "-m", pr_title], check=True)
-        subprocess.run([gh, "pr", "create", "--repo", args.gh_repo, "--title", pr_title, "--body", pr_body], cwd=str(repo_dir), check=True)
+        pr_cmd = [gh, "pr", "create", "--repo", args.gh_repo, "--title", pr_title, "--body", pr_body]
+        if args.draft:
+            pr_cmd.append("--draft")
+        subprocess.run(pr_cmd, cwd=str(repo_dir), check=True)
     print("\n[DONE] Pure-text GitHub PR opened with SHA-256 locked Hugging Face media!")
     return 0
 
@@ -1036,6 +1054,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_new.add_argument("--task-id")
     p_new.add_argument("--track", choices=VALID_TRACKS)
     p_new.add_argument("--pillar", choices=VALID_PILLARS)
+    p_new.add_argument("--source-type", choices=VALID_SOURCE_TYPES, default="original_capture", help="Real-world evidence origin (original_capture or real_archive; synthetic rejected)")
     p_new.add_argument("--policy", choices=VALID_POLICIES)
     p_new.add_argument("--deliverable", choices=VALID_DELIVERABLES)
     p_new.add_argument("--modalities", nargs="+", choices=("video", "image", "audio", "model", "toolpath"))
@@ -1067,11 +1086,14 @@ def build_parser() -> argparse.ArgumentParser:
     p_chk.add_argument("--strict-privacy", action="store_true")
     p_chk.set_defaults(func=cmd_check)
 
-    p_v = sub.add_parser("vault", help="Seal private ground truth locally and write SHA-256 into meta.json")
+    p_v = sub.add_parser("vault", help="Seal private ground truth & provenance proof locally and write SHA-256 into meta.json")
     p_v.add_argument("task_dir")
-    p_v.add_argument("--gt")
-    p_v.add_argument("--gt-files", nargs="*", default=[])
-    p_v.add_argument("--email")
+    p_v.add_argument("--gt", help="Private ground-truth text/JSON answer")
+    p_v.add_argument("--gt-files", nargs="*", default=[], help="Private reference media / verifier files")
+    p_v.add_argument("--proof-files", nargs="*", default=[], help="Private authenticity proof: unstripped raw capture, behind-the-scenes measurement photo, or upstream DOI extraction/reference solver scripts")
+    p_v.add_argument("--proof-note", help="Short note describing how ground truth was measured or verified")
+    p_v.add_argument("--source-type", choices=VALID_SOURCE_TYPES)
+    p_v.add_argument("--email", help="Private contact email (stored strictly inside local zip)")
     p_v.add_argument("--out")
     p_v.set_defaults(func=cmd_vault)
 
@@ -1080,6 +1102,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_sub.add_argument("--gh-repo", default=DEFAULT_GH_REPO)
     p_sub.add_argument("--hf-repo", default=DEFAULT_HF_REPO)
     p_sub.add_argument("--strict-privacy", action="store_true")
+    p_sub.add_argument("--draft", action="store_true", help="Open GitHub PR as Draft for human review before marking Ready (recommended for agent-assisted PRs)")
     p_sub.add_argument("--dry-run", action="store_true")
     p_sub.set_defaults(func=cmd_submit)
 

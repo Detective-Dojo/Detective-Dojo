@@ -5,6 +5,10 @@ on:
     paths:
       - 'tasks/**'
 
+permissions:
+  contents: read
+  pull-requests: read
+
 jobs:
   validate:
     runs-on: ubuntu-latest
@@ -14,16 +18,41 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Validate 1 PR = 1 Pure-Text Native Harbor Task + Lockfile
+      - name: Validate 1 PR = 1 Pure-Text Native Harbor Task, Vault Lock & Concurrency Limit
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
+          REPO_NAME: ${{ github.repository }}
         run: |
           python3 - <<'PY'
-          import json, os, pathlib, re, subprocess, sys, tomllib
+          import json, os, pathlib, re, subprocess, sys, tomllib, urllib.request
+
+          # 0. Anti-spam concurrency cap: max 3 concurrent open PRs per contributor
+          pr_author = os.environ.get("PR_AUTHOR", "")
+          repo_name = os.environ.get("REPO_NAME", "")
+          gh_token = os.environ.get("GH_TOKEN", "")
+          if pr_author and repo_name and gh_token:
+              try:
+                  req = urllib.request.Request(
+                      f"https://api.github.com/repos/{repo_name}/pulls?state=open&per_page=100",
+                      headers={"Authorization": f"Bearer {gh_token}", "Accept": "application/vnd.github+json"},
+                  )
+                  with urllib.request.urlopen(req, timeout=15) as r:
+                      open_prs = json.loads(r.read().decode("utf-8"))
+                  same_author = [p["number"] for p in open_prs if (p.get("user") or {}).get("login") == pr_author]
+                  if len(same_author) > 3:
+                      sys.exit(
+                          f"FAIL: Contributor @{pr_author} currently has {len(same_author)} open PRs ({same_author}). "
+                          f"Maximum 3 concurrent open task PRs per contributor to keep review quality high."
+                      )
+              except Exception as exc:
+                  print(f"[warn] Concurrency check skipped due to API error: {exc}")
 
           base_ref = os.environ.get("GITHUB_BASE_REF", "main")
           changed = subprocess.check_output(
               ["git", "diff", "--name-only", f"origin/{base_ref}...HEAD"], text=True
           ).splitlines()
-          task_files = [f for f in changed if f.startswith("tasks/") and f not in ("tasks/README.md", "tasks/index.json")]
+          task_files = [f for f in changed if f.startswith("tasks/") and f != "tasks/README.md"]
           if not task_files:
               print("No task folder files modified; skipping.")
               sys.exit(0)
@@ -35,7 +64,7 @@ jobs:
           folder = pathlib.Path("tasks") / folders[0]
           print(f"Validating pure-text native Harbor task folder: {folder}")
 
-          # Enforce pure-text Git invariant: zero raw media blobs in Git; use `dojo submit` + `inputs.lock.json`
+          # Enforce pure-text Git invariant: zero raw media blobs in Git
           allowed_text = {"task.toml", "instruction.md", "verifier.md", "meta.json", "inputs.lock.json", "README.md"}
           for p in folder.rglob("*"):
               if p.is_file():
@@ -76,7 +105,7 @@ jobs:
           ver = (folder / "verifier.md").read_text(encoding="utf-8")
           assert len(ver.strip()) >= 40
 
-          # 3. Validate meta.json & inputs.lock.json
+          # 3. Validate meta.json, provenance & private vault lock
           meta = json.loads((folder / "meta.json").read_text(encoding="utf-8"))
           lock = json.loads((folder / "inputs.lock.json").read_text(encoding="utf-8"))
           assert meta.get("schema") == "dd-harbor-task-v1"
@@ -86,6 +115,9 @@ jobs:
           assert meta.get("pillar") == m_sec.get("pillar")
           assert meta.get("network_policy") == m_sec.get("research_policy")
           assert meta.get("deliverable") in {"text", "one-image", "one-image-and-text", "evidence-alternatives"}
+          src_type = meta.get("source_type")
+          if src_type is not None:
+              assert src_type in {"original_capture", "real_archive"}, f"Invalid source_type={src_type!r} (synthetic media rejected)"
           assert isinstance(meta.get("title"), str) and len(meta["title"].strip()) >= 4
           assert isinstance(meta.get("summary_question"), str) and len(meta["summary_question"].strip()) >= 12
           assert isinstance(meta.get("modalities"), list) and len(meta["modalities"]) >= 1
@@ -96,10 +128,17 @@ jobs:
           for k in ("original_and_rights_cleared", "privacy_verified", "objectively_verifiable", "human_reviewed"):
               assert att.get(k) is True, f"attestations.{k} must be true"
 
+          if not folders[0].startswith("EXAMPLE-"):
+              vault_sha = str(meta.get("private_bundle_sha256", ""))
+              assert re.fullmatch(r"[0-9a-f]{64}", vault_sha), (
+                  "FAIL: Community task PR must include a valid 64-char `private_bundle_sha256` from `dojo vault` "
+                  "(sealing ground truth and authenticity proof strictly locally)."
+              )
+
           assert lock.get("schema") == "dd-inputs-lock-v1"
           for entry in lock.get("files") or []:
               assert re.fullmatch(r"[0-9a-f]{64}", str(entry.get("sha256", ""))), f"invalid sha256: {entry}"
               assert entry.get("hf_path") or entry.get("hf_pr_url"), f"missing HF reference: {entry}"
 
-          print("PASS: Pure-text Native Harbor task, inputs.lock.json, canary, and privacy bounds verified!")
+          print("PASS: Pure-text Native Harbor task, inputs.lock.json, private vault SHA-256, canary, and anti-spam checks verified!")
           PY
