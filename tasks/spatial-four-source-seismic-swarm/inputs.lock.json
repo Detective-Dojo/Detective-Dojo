@@ -1,0 +1,93 @@
+{
+  "schema": "dd-inputs-lock-v1",
+  "task_id": "spatial-four-source-seismic-swarm",
+  "hf_repo": "Detective-Dojo/community-media",
+  "hf_revision": "0f439b19d0aec975ebf57d1291be00496b37d53b",
+  "status": "hf-pr-staged",
+  "files": [
+    {
+      "filename": "S01_trace.png",
+      "bytes": 42435,
+      "sha256": "353ab5b9c39b2bc0c41ea328cf09249bdc8838b57ee3597595d1e76f81706357",
+      "hf_path": "community/spatial-four-source-seismic-swarm/S01_trace.png",
+      "hf_pr_url": "https://huggingface.co/datasets/Detective-Dojo/community-media/discussions/2"
+    },
+    {
+      "filename": "S02_trace.png",
+      "bytes": 44693,
+      "sha256": "9688c4dec934a0b5770bc6eccf3dcf4c357769f8d9f90c7f648f2a25e06f52bb",
+      "hf_path": "community/spatial-four-source-seismic-swarm/S02_trace.png",
+      "hf_pr_url": "https://huggingface.co/datasets/Detective-Dojo/community-media/discussions/2"
+    },
+    {
+      "filename": "S03_trace.png",
+      "bytes": 45839,
+      "sha256": "30b5bbc07382f20a889b329eedffe03ab9ae44837ba51ff108cb6b219b3032fd",
+      "hf_path": "community/spatial-four-source-seismic-swarm/S03_trace.png",
+      "hf_pr_url": "https://huggingface.co/datasets/Detective-Dojo/community-media/discussions/2"
+    },
+    {
+      "filename": "S04_trace.png",
+      "bytes": 44107,
+      "sha256": "755d1042e55a04e584e87fec5236410e384ac7563d09a8a13dcc2f290a6d4477",
+      "hf_path": "community/spatial-four-source-seismic-swarm/S04_trace.png",
+      "hf_pr_url": "https://huggingface.co/datasets/Detective-Dojo/community-media/discussions/2"
+    },
+    {
+      "filename": "S05_trace.png",
+      "bytes": 44547,
+      "sha256": "c05219276ef69da830cda3982103561f8ae2e33911a47a15f0946528aefbea06",
+      "hf_path": "community/spatial-four-source-seismic-swarm/S05_trace.png",
+      "hf_pr_url": "https://huggingface.co/datasets/Detective-Dojo/community-media/discussions/2"
+    },
+    {
+      "filename": "S06_trace.png",
+      "bytes": 43494,
+      "sha256": "0adb8e148bca6a8ab49795c19027d7482e69d1228e855c7cc4f65e45e7c952db",
+      "hf_path": "community/spatial-four-source-seismic-swarm/S06_trace.png",
+      "hf_pr_url": "https://huggingface.co/datasets/Detective-Dojo/community-media/discussions/2"
+    },
+    {
+      "filename": "S07_trace.png",
+      "bytes": 42681,
+      "sha256": "6ba10434146e41e89271cc008ee655f1b7432908aee03770640f4fef183e9922",
+      "hf_path": "community/spatial-four-source-seismic-swarm/S07_trace.png",
+      "hf_pr_url": "https://huggingface.co/datasets/Detective-Dojo/community-media/discussions/2"
+    },
+    {
+      "filename": "S08_trace.png",
+      "bytes": 45727,
+      "sha256": "96c476d9be33cf3deef43767697e53061bd96d287c791e93f71126deb4a34720",
+      "hf_path": "community/spatial-four-source-seismic-swarm/S08_trace.png",
+      "hf_pr_url": "https://huggingface.co/datasets/Detective-Dojo/community-media/discussions/2"
+    },
+    {
+      "filename": "S09_trace.png",
+      "bytes": 44555,
+      "sha256": "5506fbaef58bdd990ec78b5045a26f0c219a99d0f4c03fd1604833a7331010d4",
+      "hf_path": "community/spatial-four-source-seismic-swarm/S09_trace.png",
+      "hf_pr_url": "https://huggingface.co/datasets/Detective-Dojo/community-media/discussions/2"
+    },
+    {
+      "filename": "S10_trace.png",
+      "bytes": 44777,
+      "sha256": "ea4ee29be200d197c7e7db7ad3c0a62b216d57162d078a4abb1038244809f89d",
+      "hf_path": "community/spatial-four-source-seismic-swarm/S10_trace.png",
+      "hf_pr_url": "https://huggingface.co/datasets/Detective-Dojo/community-media/discussions/2"
+    },
+    {
+      "filename": "evidence_index.json",
+      "bytes": 18413,
+      "sha256": "7f240a56fa862a7e98f1a060bb47f3f0d61f18a182ed0a1289f6f0664c49a2f3",
+      "hf_path": "community/spatial-four-source-seismic-swarm/evidence_index.json",
+      "hf_pr_url": "https://huggingface.co/datasets/Detective-Dojo/community-media/discussions/2"
+    },
+    {
+      "filename": "waveforms.csv",
+      "bytes": 1985013,
+      "sha256": "1fc1b02f258bdeca1c319d6ab087dcdfcc0d8fdf7087b0fc2b5e0839b1bb0371",
+      "hf_path": "community/spatial-four-source-seismic-swarm/waveforms.csv",
+      "hf_pr_url": "https://huggingface.co/datasets/Detective-Dojo/community-media/discussions/2"
+    }
+  ]
+}

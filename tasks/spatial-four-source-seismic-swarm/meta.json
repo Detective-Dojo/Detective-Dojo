@@ -1,0 +1,45 @@
+{
+  "schema": "dd-harbor-task-v1",
+  "canary": "DETECTIVEDOJO-CANARY-DD78-DO-NOT-TRAIN",
+  "task_id": "spatial-four-source-seismic-swarm",
+  "title": "Four earthquakes in one overlapping seismic wavefield",
+  "title_zh": "四次天然重叠地震的震源与相位全局关联",
+  "track": "spatial",
+  "pillar": "spatial",
+  "network_policy": "offline",
+  "deliverable": "text",
+  "expected_script": "Strict JSON: two exact keys source_order and labels, all site and marker ids present.",
+  "modalities": [
+    "image",
+    "toolpath"
+  ],
+  "file_count": 12,
+  "summary_question": "Associate 47 actual seismic arrival marks from four naturally overlapping physical earthquakes and recover the chronological order of their four candidate locations using measured waveforms and independent station travel-time calibration.",
+  "frontier_self_test": {
+    "models_tested": [
+      "GPT-6.2 Sol High (3 independent fresh blind trials)"
+    ],
+    "observed_failure": "0/3 complete task passes. All recovered four-source time order; arrival association correct counts 45/47, 44/47, 46/47. Genuine disagreements on competing co-occurring physical phases across stations; no format-only failures. Four clue-only physically calibrated reference configurations 47/47 and correct source order; timing-only 45/47. Fresh independent no-history agents were instructed offline and provided only blind files; OS-level isolation and native Harbor were unavailable. Exact answer JSON was adjudicated by the same unchanged private grader."
+  },
+  "contributor": {
+    "name": "Xiao Cui (@2018cx)",
+    "affiliation": "USTC / Independent Researcher",
+    "attribution_preference": "coauthor-and-credit"
+  },
+  "ai_disclosure": "AI assisted task design, tooling and automated verification; contributor final human review confirmed 2026-12-30.",
+  "attestations": {
+    "original_and_rights_cleared": true,
+    "privacy_verified": true,
+    "objectively_verifiable": true,
+    "human_reviewed": true
+  },
+  "source_attribution": {
+    "catalogue": "Southern California Earthquake Data Center, DOI 10.7909/C3WD3xH1",
+    "network": "Southern California Seismic Network (CI), DOI 10.7914/SN/CI",
+    "rights": "SCEDC public data use, reproduction, public display with citation; https://registry.opendata.aws/southern-california-earthquakes/",
+    "source": "https://service.scedc.caltech.edu/fdsnws/",
+    "modifications": "Reproduction of exact archived integer waveform measurements and relative sample clock in anonymized local coordinate frame, time/record IDs neutralized, faithful plots."
+  },
+  "draft_status": "Difficulty-tested local task; contributor human review confirmed 2026-12-30. No external upload or PR; media repository access pending.",
+  "private_bundle_sha256": "a4b2cba92b2f8b086e9c0e1b306875733a46a3f09c19d680fb62c7d76b46bb84"
+}

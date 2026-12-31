@@ -1,0 +1,36 @@
+schema_version = "1.4"
+
+[task]
+name = "detective-dojo/spatial-four-source-seismic-swarm"
+version = "1.0.0"
+description = "Associate 47 actual seismic arrival marks from four naturally overlapping physical earthquakes and recover the chronological order of their four candidate locations using measured "
+
+[metadata]
+case_id = "spatial-four-source-seismic-swarm"
+track = "spatial"
+pillar = "spatial"
+research_policy = "offline"
+deliverable = "text"
+modalities = ["image", "toolpath"]
+canary = "DETECTIVEDOJO-CANARY-DD78-DO-NOT-TRAIN"
+
+[agent]
+timeout_sec = 3600.0
+user = "solver"
+
+[environment]
+build_timeout_sec = 1500.0
+network_mode = "no-network"
+cpus = 2
+memory_mb = 8192
+storage_mb = 15500
+
+[verifier]
+environment_mode = "separate"
+timeout_sec = 120.0
+
+[verifier.environment]
+network_mode = "no-network"
+cpus = 1
+memory_mb = 1024
+storage_mb = 4096
