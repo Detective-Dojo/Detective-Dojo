@@ -1,0 +1,42 @@
+{
+  "schema": "dd-harbor-task-v1",
+  "canary": "DETECTIVEDOJO-CANARY-DD78-DO-NOT-TRAIN",
+  "task_id": "reconstruction-ancient-mechanical-manuscript-pagination",
+  "title": "Restore the reading order of an erased mechanical manuscript",
+  "title_zh": "古希腊力学覆写手稿自然叶面顺序与全文行索引复原",
+  "track": "reconstruction",
+  "pillar": "forensics",
+  "network_policy": "offline",
+  "deliverable": "text",
+  "expected_script": "One strict JSON object with page_order and window_starts (all 20 required window keys).",
+  "modalities": [
+    "image"
+  ],
+  "file_count": 35,
+  "summary_question": "Reconstruct an authentic six-sided original page sequence and the physical three-line-to-running-text correspondence for its readable archival regions after medieval overwriting.",
+  "frontier_self_test": {
+    "models_tested": [
+      "GPT-6.2 Sol High (3 independently initialized blind trials)"
+    ],
+    "observed_failure": "0/3 full-task passes. Every trial correctly recovered all six page positions; exact three-line window counts 17/20, 19/20, 18/20. Different genuine line alignment errors in repeated formula text and weak overwritten regions; every individual window was correct in at least one independent run. The original unchanged exact grader and frozen inputs were used. Author-known-answer visual-anchor/global-sequence reference 20/20; cross-spectrum position check 20/20; generic Greek OCR matching 0/20. Blind agents saw only the blind directory and were instructed to work offline; OS-level isolation and native Harbor were unavailable. Exact JSON responses scored using the private grader."
+  },
+  "contributor": {
+    "name": "Xiao Cui (@2018cx)",
+    "affiliation": "USTC / Independent Researcher",
+    "attribution_preference": "coauthor-and-credit"
+  },
+  "ai_disclosure": "AI assisted task design, archival extraction and quality controls; contributor final human review confirmed on 2026-12-30.",
+  "attestations": {
+    "original_and_rights_cleared": true,
+    "privacy_verified": true,
+    "objectively_verifiable": true,
+    "human_reviewed": true
+  },
+  "draft_status": "Contributor human review confirmed 2026-12-30. Frozen inputs and grader unchanged. Awaiting access to official media repository; no external upload or PR.",
+  "source_attribution": {
+    "images": "Owner of the Archimedes Palimpsest, Archimedes Palimpsest Digital Release, OPenn University of Pennsylvania Library / Walters Art Museum, CC BY 3.0 Unported. https://openn.library.upenn.edu/Data/0014/ArchimedesPalimpsest/0_ReadMe.txt",
+    "transcription": "Reviel Netz and Nigel Wilson, independently edited scholarly line/facsimile mapping in the same archive, CC BY 3.0.",
+    "modifications": "Complete actual released spectral full-field page thumbnails; original high-resolution uncompressed sharpie/UV/pseudo-no-veil TIFF pixel windows extracted by byte range, never altered besides cropping and PNG encoding. Original archive identifiers private to prevent answer lookup; authorship and license included for review/public attribution."
+  },
+  "private_bundle_sha256": "b4409497e8063a05ef13178d01b47de1d7df50c6119130ce98ebb4f709ba5871"
+}

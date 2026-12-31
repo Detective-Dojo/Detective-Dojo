@@ -1,0 +1,36 @@
+schema_version = "1.4"
+
+[task]
+name = "detective-dojo/reconstruction-ancient-mechanical-manuscript-pagination"
+version = "1.0.0"
+description = "Reconstruct an authentic six-sided original page sequence and the physical three-line-to-running-text correspondence for its readable archival regions after medieval overwriting."
+
+[metadata]
+case_id = "reconstruction-ancient-mechanical-manuscript-pagination"
+track = "reconstruction"
+pillar = "forensics"
+research_policy = "offline"
+deliverable = "text"
+modalities = ["image"]
+canary = "DETECTIVEDOJO-CANARY-DD78-DO-NOT-TRAIN"
+
+[agent]
+timeout_sec = 3600.0
+user = "solver"
+
+[environment]
+build_timeout_sec = 1500.0
+network_mode = "no-network"
+cpus = 2
+memory_mb = 8192
+storage_mb = 15500
+
+[verifier]
+environment_mode = "separate"
+timeout_sec = 120.0
+
+[verifier.environment]
+network_mode = "no-network"
+cpus = 1
+memory_mb = 1024
+storage_mb = 4096

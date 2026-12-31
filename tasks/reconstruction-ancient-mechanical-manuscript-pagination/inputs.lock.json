@@ -1,0 +1,254 @@
+{
+  "schema": "dd-inputs-lock-v1",
+  "task_id": "reconstruction-ancient-mechanical-manuscript-pagination",
+  "hf_repo": "Detective-Dojo/community-media",
+  "hf_revision": "a1808a34573d786669643571c6db169473c97e71",
+  "status": "hf-pr-staged",
+  "files": [
+    {
+      "filename": "P01_col1_bottom.png",
+      "bytes": 1168421,
+      "sha256": "2a5d803ff511edb8ba66d4bc4f9ccc95392fc7374e860c211bd356907cadfaaf",
+      "hf_path": "community/reconstruction-ancient-mechanical-manuscript-pagination/P01_col1_bottom.png",
+      "hf_pr_url": "https://huggingface.co/datasets/Detective-Dojo/community-media/discussions/3"
+    },
+    {
+      "filename": "P01_col1_top.png",
+      "bytes": 1003850,
+      "sha256": "8624d7a302c70a91e1d88e2e900316997ddf5dc99de3c085df945a4e422b8d18",
+      "hf_path": "community/reconstruction-ancient-mechanical-manuscript-pagination/P01_col1_top.png",
+      "hf_pr_url": "https://huggingface.co/datasets/Detective-Dojo/community-media/discussions/3"
+    },
+    {
+      "filename": "P01_col2_bottom.png",
+      "bytes": 787329,
+      "sha256": "c616a283ebf937cd8635ed435b19eef44e9cd1a0775c897c9e48618c5c3ea566",
+      "hf_path": "community/reconstruction-ancient-mechanical-manuscript-pagination/P01_col2_bottom.png",
+      "hf_pr_url": "https://huggingface.co/datasets/Detective-Dojo/community-media/discussions/3"
+    },
+    {
+      "filename": "P01_col2_top.png",
+      "bytes": 977013,
+      "sha256": "7fe9a75640187b76e3c76e38057ac77715228b291e02c5cf242795214379e843",
+      "hf_path": "community/reconstruction-ancient-mechanical-manuscript-pagination/P01_col2_top.png",
+      "hf_pr_url": "https://huggingface.co/datasets/Detective-Dojo/community-media/discussions/3"
+    },
+    {
+      "filename": "P01_page.png",
+      "bytes": 1075576,
+      "sha256": "9e8a86de50e48dcc25dae8e06a9e2229cbe5dca8765b5d69a788cdd8c9753063",
+      "hf_path": "community/reconstruction-ancient-mechanical-manuscript-pagination/P01_page.png",
+      "hf_pr_url": "https://huggingface.co/datasets/Detective-Dojo/community-media/discussions/3"
+    },
+    {
+      "filename": "P02_col1_bottom.png",
+      "bytes": 724446,
+      "sha256": "9c85a71b63e082846f360afa4cedca4507cf8cac244cd2565cf9396ef4fb9bf4",
+      "hf_path": "community/reconstruction-ancient-mechanical-manuscript-pagination/P02_col1_bottom.png",
+      "hf_pr_url": "https://huggingface.co/datasets/Detective-Dojo/community-media/discussions/3"
+    },
+    {
+      "filename": "P02_col1_bottom_Sinar_pseudo_no-veil.png",
+      "bytes": 1787826,
+      "sha256": "7c17926b20d9e36a0648ddf3eb3fe272b31b20b310583ec6028008e85a10f02d",
+      "hf_path": "community/reconstruction-ancient-mechanical-manuscript-pagination/P02_col1_bottom_Sinar_pseudo_no-veil.png",
+      "hf_pr_url": "https://huggingface.co/datasets/Detective-Dojo/community-media/discussions/3"
+    },
+    {
+      "filename": "P02_col1_bottom_Sinar_ultraviolet_norm8.png",
+      "bytes": 631843,
+      "sha256": "c0b316ea4e6565a86ac15202ff478f214d0f71b1da9a4b737371a85764f4655c",
+      "hf_path": "community/reconstruction-ancient-mechanical-manuscript-pagination/P02_col1_bottom_Sinar_ultraviolet_norm8.png",
+      "hf_pr_url": "https://huggingface.co/datasets/Detective-Dojo/community-media/discussions/3"
+    },
+    {
+      "filename": "P02_col2_bottom.png",
+      "bytes": 817885,
+      "sha256": "2f673fe9fddbb6dd8bcae4062931d488d79b0d4511738800a2058af9250c1682",
+      "hf_path": "community/reconstruction-ancient-mechanical-manuscript-pagination/P02_col2_bottom.png",
+      "hf_pr_url": "https://huggingface.co/datasets/Detective-Dojo/community-media/discussions/3"
+    },
+    {
+      "filename": "P02_col2_bottom_Sinar_pseudo_no-veil.png",
+      "bytes": 2035830,
+      "sha256": "564f39b48f4ac2ea0628f8a047ce3c44d6859b9a500b80c5a76be8904dd4f366",
+      "hf_path": "community/reconstruction-ancient-mechanical-manuscript-pagination/P02_col2_bottom_Sinar_pseudo_no-veil.png",
+      "hf_pr_url": "https://huggingface.co/datasets/Detective-Dojo/community-media/discussions/3"
+    },
+    {
+      "filename": "P02_col2_bottom_Sinar_ultraviolet_norm8.png",
+      "bytes": 719699,
+      "sha256": "c091495a2ce30b9d410f0b5e9726d1eb890ae917e6b839de7e3a9a0381419657",
+      "hf_path": "community/reconstruction-ancient-mechanical-manuscript-pagination/P02_col2_bottom_Sinar_ultraviolet_norm8.png",
+      "hf_pr_url": "https://huggingface.co/datasets/Detective-Dojo/community-media/discussions/3"
+    },
+    {
+      "filename": "P02_page.png",
+      "bytes": 1026885,
+      "sha256": "a38bcfedfacb3b505f1f7117868e5ef1bff89b914f90359136e617617ab33300",
+      "hf_path": "community/reconstruction-ancient-mechanical-manuscript-pagination/P02_page.png",
+      "hf_pr_url": "https://huggingface.co/datasets/Detective-Dojo/community-media/discussions/3"
+    },
+    {
+      "filename": "P03_col1_bottom.png",
+      "bytes": 934050,
+      "sha256": "f196561cc1e66ece65f1d0a8c1f9198ff00057642af82d56a5ac26c3d55f9dc8",
+      "hf_path": "community/reconstruction-ancient-mechanical-manuscript-pagination/P03_col1_bottom.png",
+      "hf_pr_url": "https://huggingface.co/datasets/Detective-Dojo/community-media/discussions/3"
+    },
+    {
+      "filename": "P03_col1_top.png",
+      "bytes": 875666,
+      "sha256": "facfc3b43d32ec9426c97479003e905ed72b5b86f9bdc6f862ebaf212cced9fe",
+      "hf_path": "community/reconstruction-ancient-mechanical-manuscript-pagination/P03_col1_top.png",
+      "hf_pr_url": "https://huggingface.co/datasets/Detective-Dojo/community-media/discussions/3"
+    },
+    {
+      "filename": "P03_col2_bottom.png",
+      "bytes": 996731,
+      "sha256": "6562fa334ace1a857085efc0afce68a0e5da461bdc66dd6d1a90e320e941a937",
+      "hf_path": "community/reconstruction-ancient-mechanical-manuscript-pagination/P03_col2_bottom.png",
+      "hf_pr_url": "https://huggingface.co/datasets/Detective-Dojo/community-media/discussions/3"
+    },
+    {
+      "filename": "P03_col2_top.png",
+      "bytes": 997186,
+      "sha256": "9634442921dcc23968c32f10157ac82380bdecf9d5ef49118d54f3b15303b43d",
+      "hf_path": "community/reconstruction-ancient-mechanical-manuscript-pagination/P03_col2_top.png",
+      "hf_pr_url": "https://huggingface.co/datasets/Detective-Dojo/community-media/discussions/3"
+    },
+    {
+      "filename": "P03_page.png",
+      "bytes": 1074784,
+      "sha256": "d0a9b9821930c4d7bfebc3ccb8b9d09bb95dbaaa4641fbac4a09c6c4a7c0e392",
+      "hf_path": "community/reconstruction-ancient-mechanical-manuscript-pagination/P03_page.png",
+      "hf_pr_url": "https://huggingface.co/datasets/Detective-Dojo/community-media/discussions/3"
+    },
+    {
+      "filename": "P04_col1_bottom.png",
+      "bytes": 997314,
+      "sha256": "4cf586b97a48d9bf99ec930dd1a6df1b818d67f41e2493c636be7a2f1cf7b67c",
+      "hf_path": "community/reconstruction-ancient-mechanical-manuscript-pagination/P04_col1_bottom.png",
+      "hf_pr_url": "https://huggingface.co/datasets/Detective-Dojo/community-media/discussions/3"
+    },
+    {
+      "filename": "P04_col1_top.png",
+      "bytes": 974896,
+      "sha256": "dffc6b16447e979aa596c525a5c41452ca11ffe87a0c76faf6324aa0bbab824e",
+      "hf_path": "community/reconstruction-ancient-mechanical-manuscript-pagination/P04_col1_top.png",
+      "hf_pr_url": "https://huggingface.co/datasets/Detective-Dojo/community-media/discussions/3"
+    },
+    {
+      "filename": "P04_col2_bottom.png",
+      "bytes": 1084043,
+      "sha256": "a77c6f9c4b31697bbda5dd68f1f00c93dce4e49cd539b24a8bc26bb3b03340be",
+      "hf_path": "community/reconstruction-ancient-mechanical-manuscript-pagination/P04_col2_bottom.png",
+      "hf_pr_url": "https://huggingface.co/datasets/Detective-Dojo/community-media/discussions/3"
+    },
+    {
+      "filename": "P04_col2_top.png",
+      "bytes": 912969,
+      "sha256": "a800867fb18f50b4141ec823ae3243a7424002db6db2780283a5e9b401a5133d",
+      "hf_path": "community/reconstruction-ancient-mechanical-manuscript-pagination/P04_col2_top.png",
+      "hf_pr_url": "https://huggingface.co/datasets/Detective-Dojo/community-media/discussions/3"
+    },
+    {
+      "filename": "P04_page.png",
+      "bytes": 1131746,
+      "sha256": "1b86499e4cf77eece5f2c17c0bf89e7acb406bd62b3cae1ca6c3fd331eaaa6a1",
+      "hf_path": "community/reconstruction-ancient-mechanical-manuscript-pagination/P04_page.png",
+      "hf_pr_url": "https://huggingface.co/datasets/Detective-Dojo/community-media/discussions/3"
+    },
+    {
+      "filename": "P05_col1_bottom.png",
+      "bytes": 912321,
+      "sha256": "372f156cfb97b0dbfedd25a594e8fa319af3302a92cbfb54d2f874db1b725ac0",
+      "hf_path": "community/reconstruction-ancient-mechanical-manuscript-pagination/P05_col1_bottom.png",
+      "hf_pr_url": "https://huggingface.co/datasets/Detective-Dojo/community-media/discussions/3"
+    },
+    {
+      "filename": "P05_col1_bottom_Sinar_pseudo_no-veil.png",
+      "bytes": 2202747,
+      "sha256": "725f7d93aa0476423fc6badf33c202bd2773e31e933625dc0613942b90415ecc",
+      "hf_path": "community/reconstruction-ancient-mechanical-manuscript-pagination/P05_col1_bottom_Sinar_pseudo_no-veil.png",
+      "hf_pr_url": "https://huggingface.co/datasets/Detective-Dojo/community-media/discussions/3"
+    },
+    {
+      "filename": "P05_col1_bottom_Sinar_ultraviolet_norm8.png",
+      "bytes": 722274,
+      "sha256": "2f10c85d137b0fa435a2018c5dfc11943e0eca120de9a169ef4d77f9f09bf88a",
+      "hf_path": "community/reconstruction-ancient-mechanical-manuscript-pagination/P05_col1_bottom_Sinar_ultraviolet_norm8.png",
+      "hf_pr_url": "https://huggingface.co/datasets/Detective-Dojo/community-media/discussions/3"
+    },
+    {
+      "filename": "P05_col2_bottom.png",
+      "bytes": 871894,
+      "sha256": "0db70c1788e46962c0dec01168b5b7c73c63dc219ec0b69d8998d0462fec071e",
+      "hf_path": "community/reconstruction-ancient-mechanical-manuscript-pagination/P05_col2_bottom.png",
+      "hf_pr_url": "https://huggingface.co/datasets/Detective-Dojo/community-media/discussions/3"
+    },
+    {
+      "filename": "P05_col2_bottom_Sinar_pseudo_no-veil.png",
+      "bytes": 2030288,
+      "sha256": "ae52363a86a433777933ec5ca891140497d6e3f1c3c20e1bc28332263d0e2b34",
+      "hf_path": "community/reconstruction-ancient-mechanical-manuscript-pagination/P05_col2_bottom_Sinar_pseudo_no-veil.png",
+      "hf_pr_url": "https://huggingface.co/datasets/Detective-Dojo/community-media/discussions/3"
+    },
+    {
+      "filename": "P05_col2_bottom_Sinar_ultraviolet_norm8.png",
+      "bytes": 698116,
+      "sha256": "d4cf283e2663462eb847132cb92d698dcd81cfcc1cfd5991858e1655fa876608",
+      "hf_path": "community/reconstruction-ancient-mechanical-manuscript-pagination/P05_col2_bottom_Sinar_ultraviolet_norm8.png",
+      "hf_pr_url": "https://huggingface.co/datasets/Detective-Dojo/community-media/discussions/3"
+    },
+    {
+      "filename": "P05_page.png",
+      "bytes": 1022327,
+      "sha256": "73c7bafd806f07ff3c3d5692a20badfb3b0b0fcb5e49fc0aaa7a6ca23e4517c7",
+      "hf_path": "community/reconstruction-ancient-mechanical-manuscript-pagination/P05_page.png",
+      "hf_pr_url": "https://huggingface.co/datasets/Detective-Dojo/community-media/discussions/3"
+    },
+    {
+      "filename": "P06_col1_bottom.png",
+      "bytes": 986620,
+      "sha256": "c0e88b10a33fa42e24a46f1ecbab336b5d0db6a2fa9f3a76485034f7db9fc962",
+      "hf_path": "community/reconstruction-ancient-mechanical-manuscript-pagination/P06_col1_bottom.png",
+      "hf_pr_url": "https://huggingface.co/datasets/Detective-Dojo/community-media/discussions/3"
+    },
+    {
+      "filename": "P06_col1_top.png",
+      "bytes": 1151312,
+      "sha256": "40ccb5915196a7381cf12c2e1d3860f18a2c67f256419aa754ee30d7e24183ac",
+      "hf_path": "community/reconstruction-ancient-mechanical-manuscript-pagination/P06_col1_top.png",
+      "hf_pr_url": "https://huggingface.co/datasets/Detective-Dojo/community-media/discussions/3"
+    },
+    {
+      "filename": "P06_col2_bottom.png",
+      "bytes": 887298,
+      "sha256": "5ef05c54326f2bb2fa802fe6b543f71d69222756a0558ed9100d879a01590224",
+      "hf_path": "community/reconstruction-ancient-mechanical-manuscript-pagination/P06_col2_bottom.png",
+      "hf_pr_url": "https://huggingface.co/datasets/Detective-Dojo/community-media/discussions/3"
+    },
+    {
+      "filename": "P06_col2_top.png",
+      "bytes": 890425,
+      "sha256": "b80b23dc536135f03aa5dc0c2a40ed0d1d2fb7a29f1024a95eb48486d7e9d777",
+      "hf_path": "community/reconstruction-ancient-mechanical-manuscript-pagination/P06_col2_top.png",
+      "hf_pr_url": "https://huggingface.co/datasets/Detective-Dojo/community-media/discussions/3"
+    },
+    {
+      "filename": "P06_page.png",
+      "bytes": 1129505,
+      "sha256": "67a50602feac36aa5c19916095d16c8d3e46b5f302cc28a8cf0a3d0e1b86728a",
+      "hf_path": "community/reconstruction-ancient-mechanical-manuscript-pagination/P06_page.png",
+      "hf_pr_url": "https://huggingface.co/datasets/Detective-Dojo/community-media/discussions/3"
+    },
+    {
+      "filename": "running_transcription.txt",
+      "bytes": 29173,
+      "sha256": "b12d42658f8e75fdcaedc73532cf798a653829c11ddac23a9040bc4504bc2fcb",
+      "hf_path": "community/reconstruction-ancient-mechanical-manuscript-pagination/running_transcription.txt",
+      "hf_pr_url": "https://huggingface.co/datasets/Detective-Dojo/community-media/discussions/3"
+    }
+  ]
+}
